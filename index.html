@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="app">
+
+        <header class="topbar">
+            <a class="brand" href="#">
+                <span class="brand-mark">✓</span>
+                Task Manager
+            </a>
+
+            <span class="api-status" id="apiStatus">
+                Verificando conexão...
+            </span>
+        </header>
+
+        <section class="intro">
+            <p class="eyebrow">ORGANIZE SUA ROTINA</p>
+
+            <h1>
+                Suas tarefas,<br>
+                <span>sob controle.</span>
+            </h1>
+
+            <p class="subtitle">
+                Cadastre, acompanhe e conclua suas atividades.
+            </p>
+        </section>
+
+        <section class="stats">
+
+            <article class="stat-card">
+                <span>Total de tarefas</span>
+                <strong id="totalCount">0</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>Pendentes</span>
+                <strong id="pendingCount">0</strong>
+            </article>
+
+            <article class="stat-card">
+                <span>Concluídas</span>
+                <strong id="completedCount">0</strong>
+            </article>
+
+        </section>
+
+        <section class="panel">
+
+            <h2 id="formHeading">Adicionar tarefa</h2>
+
+            <form id="taskForm">
+
+                <input type="hidden" id="taskId">
+
+                <label for="title">Título da tarefa</label>
+
+                <input
+                    type="text"
+                    id="title"
+                    maxlength="120"
+                    placeholder="Ex.: Estudar para a prova"
+                    required
+                >
+
+                <label for="description">Descrição</label>
+
+                <textarea
+                    id="description"
+                    maxlength="1000"
+                    placeholder="Descreva sua tarefa..."
+                ></textarea>
+
+                <div class="form-actions">
+
+                    <button type="submit" id="saveButton">
+                        Adicionar tarefa
+                    </button>
+
+                    <button
+                        type="button"
+                        id="cancelEdit"
+                        class="secondary hidden"
+                    >
+                        Cancelar
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+        <section class="tasks-section">
+
+            <div class="tasks-heading">
+
+                <h2>Minhas tarefas</h2>
+
+                <select id="filter">
+                    <option value="all">Todas</option>
+                    <option value="pending">Pendentes</option>
+                    <option value="completed">Concluídas</option>
+                </select>
+
+            </div>
+
+            <p id="feedback"></p>
+
+            <div id="taskList" class="task-list">
+                Carregando tarefas...
+            </div>
+
+        </section>
+
+        <footer>
+            Task Manager - Projeto acadêmico Full Stack
+        </footer>
+
+    </main>
+
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
